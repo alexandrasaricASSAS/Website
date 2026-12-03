@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Alexandra - Interactive</title>
+  <meta name="author" content="Alexandra">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="fichierStyle.css" rel="stylesheet" type="text/css">
+
+  <script>
+    // ---------- Exercise: personalize the page with the visitor's name ----------
+    function createParagraph() {
+      let name = prompt("What's your name?");
+
+      // The visitor clicked "Cancel": do nothing
+      if (name === null) {
+        return;
+      }
+
+      name = name.trim();
+
+      // Verify the answer: letters, spaces, hyphens and apostrophes only (accents allowed)
+      let validName = /^[\p{L}][\p{L}\s'’-]*$/u;
+      if (!validName.test(name)) {
+        showMessage("greeting", "Hmm, that doesn't look like a name. Try again!", "error");
+        return;
+      }
+
+      // Personalize the page: change the title...
+      let title = document.querySelector("h1");
+      title.textContent = "Hello " + name + "!";
+
+      // ...and write a message (the paragraph already exists, we just fill it)
+      showMessage("greeting", "Well done, nice to meet you " + name + "!", "ok");
+    }
+
+    // ---------- Check the validity of an email address ----------
+    function ValidateEmail(input) {
+      let validRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+      if (input.value.trim().match(validRegex)) {
+        showMessage("email-result", "Valid email address!", "ok");
+        return true;
+      } else {
+        showMessage("email-result", "Invalid email address, please check it.", "error");
+        input.focus();
+        return false;
+      }
+    }
+
+    // Small helper: writes a message in a paragraph and colors it (ok / error)
+    function showMessage(id, text, type) {
+      let p = document.getElementById(id);
+      p.textContent = text;
+      p.className = "message " + type;
+    }
+  </script>
+</head>
+
+<body>
+
+  <a href="https://www.assas-universite.fr/fr" target="_blank" rel="noopener">
+    <img class="logo-assas" src="Assas.png" alt="Logo of Assas University">
+  </a>
+
+  <script src="menu.js"></script>
+
+  <h1>What's your name?</h1>
+
+  <div class="card">
+    <h2>Let's introduce ourselves</h2>
+    <p>Click the button, type your name, and the page will adapt to you.</p>
+    <button class="btn-main" onclick="createParagraph()">Click me!</button>
+    <p id="greeting" class="message" role="status"></p>
+  </div>
+
+  <div class="card">
+    <h2>Is this email valid?</h2>
+    <p>Type an email address and check its format.</p>
+    <form name="form1" action="#" onsubmit="return false;">
+      <label for="email">Email address</label>
+      <input type="text" id="email" name="text1" placeholder="name@example.com">
+      <button type="button" class="btn-main" onclick="ValidateEmail(document.form1.text1)">Validate</button>
+    </form>
+    <p id="email-result" class="message" role="status"></p>
+  </div>
+
+  <p><a href="index.html">Back to Page 1</a></p>
+
+  <script src="footer.js"></script>
+
+</body>
+</html>

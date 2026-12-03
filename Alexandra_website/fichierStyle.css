@@ -1,0 +1,229 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #89CFF0;
+  font-family: Verdana, sans-serif;
+  font-size: 100%;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 200%;
+  color: #1f3d63;
+  text-align: center;
+}
+
+h2 {
+  font-size: 150%;
+  color: #1f3d63;
+  padding-left: 15px;
+  border-left: 5px solid white;
+}
+
+p, ul, li, td {
+  color: #14263d;
+  text-align: justify;
+}
+
+a:link {
+  color: #14407a;
+  text-decoration: underline;
+}
+a:visited {
+  color: #3b4a5e;
+}
+a:hover {
+  color: #b0305a;
+  text-decoration: none;
+}
+a:active, a:focus {
+  color: #b0305a;
+}
+
+/* Logos and images */
+.logo-assas { float: right; width: 150px; margin-left: 15px; }
+.logo-edf { width: 200px; }
+.photo { display: block; margin: 20px auto; width: 100%; max-width: 500px; height: auto; border-radius: 8px; }
+.map { display: block; margin: 20px auto; border: 0; width: 100%; max-width: 600px; height: 400px; }
+
+/* Menu */
+nav {
+  display: flex;
+  justify-content: space-around;
+  background-color: white;
+  padding: 0.5em;
+  border-radius: 8px;
+}
+
+nav a:link, nav a:visited {
+  color: #1f3d63;
+  text-decoration: none;
+  padding: 0.5em 1em;
+  border-radius: 4px;
+}
+
+nav a:hover, nav a:focus {
+  background-color: #89CFF0;
+  color: #14263d;
+}
+
+/* On small screens, the menu goes in a column */
+@media only screen and (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  nav a {
+    margin: 0.5em 0;
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  font-size: 85%;
+  color: #14263d;
+  margin-top: 40px;
+  padding: 1em;
+}
+
+/* ---------- Tutorial 4: buttons, forms, messages ---------- */
+
+/* White "card" to group an interactive block (same white as the menu) */
+.card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 0.5em 1.5em 1.5em;
+  margin: 25px 0;
+  box-shadow: 0 3px 8px rgba(20, 38, 61, 0.2);
+}
+
+.card h2 {
+  border-left-color: #89CFF0;
+}
+
+/* Main button: navy like the titles, raspberry on hover like the links */
+.btn-main {
+  display: block;
+  margin: 20px auto 10px;
+  background-color: #1f3d63;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.7em 1.8em;
+  border: 2px solid white;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(20, 38, 61, 0.3);
+  transition: background-color 0.3s, transform 0.15s, box-shadow 0.3s;
+}
+
+.btn-main:hover {
+  background-color: #b0305a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(20, 38, 61, 0.35);
+}
+
+.btn-main:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(20, 38, 61, 0.3);
+}
+
+.btn-main:focus-visible {
+  outline: 3px solid #14263d;
+  outline-offset: 3px;
+}
+
+/* Form fields */
+label {
+  display: block;
+  color: #14263d;
+  font-weight: bold;
+  margin-bottom: 0.3em;
+}
+
+input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.6em 0.8em;
+  color: #14263d;
+  background-color: white;
+  border: 2px solid #89CFF0;
+  border-radius: 8px;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #1f3d63;
+  box-shadow: 0 0 0 3px rgba(31, 61, 99, 0.25);
+}
+
+/* Feedback messages */
+.message {
+  text-align: center;
+  font-weight: bold;
+  min-height: 1.7em;
+}
+
+.message.ok { color: #1f6b3a; }
+.message.error { color: #b0305a; }
+
+/* ---------- Tutorial 5: cats & dogs ---------- */
+
+/* The two parts are invisible at the beginning (the script shows one of them) */
+#step2, #div1, #div2 {
+  display: none;
+}
+
+.animal {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1em;
+  margin: 25px auto;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(20, 38, 61, 0.2);
+}
+
+.animal img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.animal p {
+  text-align: center;
+  font-weight: bold;
+  color: #1f3d63;
+  margin: 0.5em 0 0;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 2em;
+  margin: 0.5em 0;
+}
+
+.choice {
+  display: inline-block;
+  font-weight: normal;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice input {
+  accent-color: #1f3d63;
+}
+
+.question {
+  text-align: center;
+}

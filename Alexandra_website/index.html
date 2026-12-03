@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Alexandra - Home</title>
+  <meta name="author" content="Alexandra">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="fichierStyle.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+  <a href="https://www.assas-universite.fr/fr" target="_blank" rel="noopener">
+    <img class="logo-assas" src="Assas.png" alt="Logo of Assas University">
+  </a>
+
+  <script src="menu.js"></script>
+
+  <h1>Hello!</h1>
+
+  <p>My name is Alexandra and I'm currently studying a <b>Master's in Global Journalism and Communication Studies</b> at Assas.</p>
+  <p>I'm also following a coding seminar, which is how I built this website.</p>
+
+  <h2>What I do</h2>
+  <ul>
+    <li><b>Studying:</b> Master's in Global Journalism and Communication Studies, Assas</li>
+    <li><b>Working:</b> work-study programme at EDF Power Solutions</li>
+    <li><b>Learning:</b> HTML, CSS and JavaScript in a coding seminar</li>
+  </ul>
+
+  <p>
+    I work at <b>EDF Power Solutions</b>, where I split my week between the company and my classes.
+    You can find out more on <a href="https://france.edf-powersolutions.com/" target="_blank" rel="noopener">their website</a>.
+  </p>
+  <img class="logo-edf" src="EDF.png" alt="Logo of EDF Power Solutions">
+
+  <h2>A quick question</h2>
+  <div class="card">
+    <p class="question"><b>Question:</b> Do you prefer apples or kiwis?</p>
+    <div class="choices">
+      <button type="button" class="btn-main" onclick="SaveFruit('apples')">Apples</button>
+      <button type="button" class="btn-main" onclick="SaveFruit('kiwis')">Kiwis</button>
+    </div>
+    <p id="fruit-message" class="message" role="status"></p>
+  </div>
+
+  <p><a href="Page2.html">Go to Page 2 to discover my hobbies</a></p>
+  <p><a href="Page3.html">Go to Page 3 to try something interactive</a></p>
+
+  <script src="fruit.js"></script>
+  <script src="footer.js"></script>
+
+</body>
+</html>
