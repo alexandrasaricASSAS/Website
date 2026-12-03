@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Alexandra - My hobbies</title>
+  <meta name="author" content="Alexandra">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="fichierStyle.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+  <a href="https://www.assas-universite.fr/fr" target="_blank" rel="noopener">
+    <img class="logo-assas" src="Assas.png" alt="Logo of Assas University">
+  </a>
+
+  <script src="menu.js"></script>
+
+  <h1>My hobbies</h1>
+
+  <h2>Sport</h2>
+  <p>I love <b>swimming</b> and <b>cycling</b> with my friends.</p>
+
+  <h2>Cinema</h2>
+  <p>I also love <i>cinema</i>. I have a master's degree in film studies. Even though I don't work in film anymore, I still enjoy it in my spare time.</p>
+
+  <!-- Add your photo here: put the file in the same folder and change the name below, then remove the comment marks.
+  <img class="photo" src="your-photo.jpg" alt="Vintage film camera">
+  -->
+
+  <h2>Your favourite fruit</h2>
+  <p id="fruit-empty" class="message"></p>
+  <div id="fruit-box" class="animal" style="display: none;">
+    <img id="fruit-img" src="" alt="">
+    <p id="fruit-text"></p>
+  </div>
+
+  <h2>Where I study</h2>
+  <iframe class="map"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.5945841984194!2d2.32586758640243!3d48.84687132760711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e671001c9de1b5%3A0xcb92172559507fef!2sAssas!5e0!3m2!1sfr!2sfr!4v1792755287099!5m2!1sfr!2sfr"
+    title="Map showing Assas University"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+
+  <h2>Charts (Datawrapper and Flourish)</h2>
+
+  <iframe title="[ Battle for Tech's Throne ]" aria-label="Line chart" id="datawrapper-chart-vRFBo" src="https://datawrapper.dwcdn.net/vRFBo/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="397" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+
+  <div class="flourish-embed flourish-chart" data-src="visualisation/30669662"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/30669662/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
+
+  <p><a href="index.html">Back to Page 1</a></p>
+
+  <script src="fruit.js"></script>
+  <script>ShowFruit();</script>
+  <script src="footer.js"></script>
+
+</body>
+</html>

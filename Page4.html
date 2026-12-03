@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Alexandra - Cats &amp; Dogs</title>
+  <meta name="author" content="Alexandra">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="fichierStyle.css" rel="stylesheet" type="text/css">
+
+  <script>
+    // Step 1 -> step 2: the page is blank, a click makes the question appear
+    function ShowQuestion() {
+      document.getElementById("start").style.display = "none";
+      document.getElementById("step2").style.display = "block";
+    }
+
+    // Step 2 -> step 3: shows the div of the chosen animal and hides the other one
+    function DisplayAnimal() {
+      let div1 = document.getElementById("div1");   // cats
+      let div2 = document.getElementById("div2");   // dogs
+      let message = document.getElementById("animal-message");
+
+      if (document.qcm1.choix[0].checked) {
+        div1.style.display = "block";
+        div2.style.display = "none";
+        message.textContent = "";
+      } else if (document.qcm1.choix[1].checked) {
+        div1.style.display = "none";
+        div2.style.display = "block";
+        message.textContent = "";
+      } else {
+        // nothing chosen yet: hide both and ask the visitor to choose
+        div1.style.display = "none";
+        div2.style.display = "none";
+        message.textContent = "Please choose cats or dogs first.";
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <a href="https://www.assas-universite.fr/fr" target="_blank" rel="noopener">
+    <img class="logo-assas" src="Assas.png" alt="Logo of Assas University">
+  </a>
+
+  <script src="menu.js"></script>
+
+  <!-- Step 1: blank page, only a button -->
+  <div id="start">
+    <button type="button" class="btn-main" onclick="ShowQuestion()">Start</button>
+  </div>
+
+  <!-- Step 2: the cats and dogs part, hidden at the start by the CSS -->
+  <div id="step2">
+  <h1>Cats &amp; Dogs</h1>
+
+  <div class="card">
+    <form name="qcm1" onsubmit="return false;">
+      <p class="question"><b>Question:</b> Do you prefer cats or dogs?</p>
+
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="choix" value="cats" onclick="DisplayAnimal()"> Cats
+        </label>
+        <label class="choice">
+          <input type="radio" name="choix" value="dogs" onclick="DisplayAnimal()"> Dogs
+        </label>
+      </div>
+
+      <button type="button" class="btn-main" onclick="DisplayAnimal()">Check</button>
+    </form>
+    <p id="animal-message" class="message error" role="status"></p>
+  </div>
+
+  <!-- Step 3: the two parts to show or hide. They are hidden at the start by the CSS. -->
+  <div id="div1" class="animal">
+    <img src="cat.jpg" alt="Close-up of a grey and white cat with yellow-green eyes">
+    <p>Cats</p>
+  </div>
+
+  <div id="div2" class="animal">
+    <img src="dog.jpg" alt="Two golden retriever puppies resting their paws on a ledge">
+    <p>Dogs</p>
+  </div>
+  </div><!-- end of step2 -->
+
+  <p><a href="index.html">Back to Page 1</a></p>
+
+  <script src="footer.js"></script>
+
+</body>
+</html>
